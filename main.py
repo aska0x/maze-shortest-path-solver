@@ -92,7 +92,10 @@ def _astar(grid, width, start, target, sr, sc, er, ec, cap):
     current f (stepping toward E) or f + 2 (stepping away).
     """
     h0 = abs(sr - er) + abs(sc - ec)
-    buckets = [[] for _ in range(h0 + 1026)]
+    # f never passes h0 + 384 (the detour abort below) and neighbours land
+    # at f or f + 2, so h0 + 388 buckets cover every push this search makes
+    # before it either finishes or aborts; the extend path stays as a guard.
+    buckets = [[] for _ in range(h0 + 388)]
     buckets[h0].append(start)
     f = h0
     expansions = 0
